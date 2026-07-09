@@ -1,0 +1,1321 @@
+/* ===== PAGE ENGINE ===== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+
+width:100%;
+height:100%;
+overflow:hidden;
+
+background:#050505;
+
+font-family:"Cormorant Garamond",serif;
+
+}
+
+#app{
+
+width:100%;
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+position:relative;
+
+}
+
+.page{
+
+position:absolute;
+
+inset:0;
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+padding:40px;
+
+}
+
+.page.active{
+
+display:flex;
+
+}
+/* ==========================================
+   LUXURY BOOK COVER
+========================================== */
+
+.book{
+
+width:100%;
+
+max-width:980px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+perspective:2200px;
+
+}
+
+.book-cover{
+
+position:relative;
+
+width:100%;
+
+max-width:760px;
+
+padding:90px 60px;
+
+border-radius:28px;
+
+overflow:hidden;
+
+background:
+
+linear-gradient(
+145deg,
+#070707,
+#181818,
+#090909
+);
+
+border:2px solid rgba(212,175,55,.28);
+
+box-shadow:
+
+0 25px 90px rgba(0,0,0,.75),
+
+0 0 40px rgba(212,175,55,.08);
+
+transition:
+
+transform .8s ease,
+
+box-shadow .8s ease;
+
+}
+
+.book-cover:hover{
+
+transform:
+
+translateY(-6px)
+
+scale(1.01);
+
+box-shadow:
+
+0 35px 110px rgba(0,0,0,.85),
+
+0 0 60px rgba(212,175,55,.18);
+
+}
+
+/* ==========================================
+GOLD BORDER
+========================================== */
+
+.gold-border{
+
+position:absolute;
+
+inset:16px;
+
+border:1px solid rgba(212,175,55,.45);
+
+border-radius:18px;
+
+pointer-events:none;
+
+}
+
+/* ==========================================
+COVER TEXT
+========================================== */
+
+.cover-top{
+
+font-size:1.15rem;
+
+letter-spacing:7px;
+
+text-transform:uppercase;
+
+text-align:center;
+
+color:#D4AF37;
+
+margin-bottom:16px;
+
+}
+
+.cover-author{
+
+font-size:1.6rem;
+
+font-weight:400;
+
+font-style:italic;
+
+text-align:center;
+
+color:#f4d97b;
+
+margin-bottom:28px;
+
+}
+
+.cover-line{
+
+width:140px;
+
+height:2px;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+#D4AF37,
+transparent
+);
+
+margin:0 auto 35px;
+
+}
+
+.cover-title{
+
+font-size:4.8rem;
+
+line-height:1.15;
+
+text-align:center;
+
+letter-spacing:4px;
+
+text-transform:uppercase;
+
+color:#F6E7A7;
+
+text-shadow:
+
+0 0 10px rgba(212,175,55,.25),
+
+0 0 25px rgba(212,175,55,.15);
+
+margin-bottom:20px;
+
+}
+
+.cover-name{
+
+font-size:2rem;
+
+font-weight:400;
+
+text-align:center;
+
+color:#ffffff;
+
+margin-bottom:18px;
+
+}
+
+.cover-date{
+
+text-align:center;
+
+font-size:1.1rem;
+
+letter-spacing:3px;
+
+color:#cfcfcf;
+
+margin-bottom:55px;
+
+}
+
+/* ==========================================
+PREMIUM BUTTON
+========================================== */
+
+.luxury-btn{
+
+display:inline-flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:18px 44px;
+
+border:none;
+
+border-radius:60px;
+
+cursor:pointer;
+
+font-size:1rem;
+
+font-weight:600;
+
+letter-spacing:1px;
+
+background:
+
+linear-gradient(
+135deg,
+#caa12d,
+#f7df89
+);
+
+color:#111;
+
+transition:
+
+all .45s ease;
+
+box-shadow:
+
+0 12px 28px rgba(212,175,55,.35);
+
+}
+
+.luxury-btn:hover{
+
+transform:
+
+translateY(-4px);
+
+box-shadow:
+
+0 18px 42px rgba(212,175,55,.45);
+
+}
+
+.luxury-btn:active{
+
+transform:scale(.98);
+
+}
+/* ==========================================
+   PREMIUM BOOK PAGE
+========================================== */
+
+.book-page{
+
+position:relative;
+
+width:100%;
+
+max-width:900px;
+
+min-height:680px;
+
+padding:65px 60px;
+
+border-radius:22px;
+
+background:
+
+linear-gradient(
+135deg,
+#fffdf8 0%,
+#f9f3e6 55%,
+#f4ead7 100%
+);
+
+border:1px solid rgba(212,175,55,.25);
+
+box-shadow:
+
+0 30px 90px rgba(0,0,0,.45),
+
+0 0 30px rgba(212,175,55,.10);
+
+overflow:hidden;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:space-between;
+
+}
+
+/* ==========================================
+PAPER TEXTURE
+========================================== */
+
+.book-page::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+pointer-events:none;
+
+opacity:.08;
+
+background-image:
+
+radial-gradient(circle at 20% 20%,#000 1px,transparent 1px),
+
+radial-gradient(circle at 80% 70%,#000 1px,transparent 1px);
+
+background-size:24px 24px;
+
+}
+
+/* ==========================================
+PAGE HEADER
+========================================== */
+
+.page-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding-bottom:18px;
+
+border-bottom:1px solid rgba(212,175,55,.28);
+
+font-size:.95rem;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+color:#9a7a1e;
+
+}
+
+/* ==========================================
+PAGE FOOTER
+========================================== */
+
+.page-footer{
+
+margin-top:35px;
+
+padding-top:18px;
+
+border-top:1px solid rgba(212,175,55,.28);
+
+text-align:center;
+
+font-size:.95rem;
+
+letter-spacing:2px;
+
+color:#8d8d8d;
+
+}
+
+/* ==========================================
+CHAPTER CONTENT
+========================================== */
+
+.chapter-content{
+
+flex:1;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+}
+
+/* ==========================================
+CHAPTER NUMBER
+========================================== */
+
+.chapter-number{
+
+font-size:.95rem;
+
+letter-spacing:7px;
+
+text-transform:uppercase;
+
+color:#c39b2b;
+
+margin-bottom:18px;
+
+}
+
+/* ==========================================
+CHAPTER TITLE
+========================================== */
+
+.chapter-title{
+
+font-size:3.2rem;
+
+font-weight:600;
+
+line-height:1.2;
+
+color:#2a1d0d;
+
+margin-bottom:18px;
+
+text-shadow:
+
+0 1px 0 rgba(255,255,255,.5);
+
+}
+
+/* ==========================================
+CHAPTER DATE
+========================================== */
+
+.chapter-date{
+
+font-size:1.15rem;
+
+font-style:italic;
+
+letter-spacing:1px;
+
+color:#7a6b56;
+
+margin-bottom:45px;
+
+}
+
+/* ==========================================
+STORY BOX
+========================================== */
+
+.story-box{
+
+width:100%;
+
+max-width:650px;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+gap:28px;
+
+}
+
+/* ==========================================
+TYPEWRITER TEXT
+========================================== */
+
+.typewriter{
+
+font-size:1.35rem;
+
+line-height:2.1;
+
+font-weight:500;
+
+text-align:center;
+
+color:#2b2118;
+
+letter-spacing:.3px;
+
+}
+
+/* ==========================================
+NORMAL MESSAGE
+========================================== */
+
+.chapter-message{
+
+font-size:1.3rem;
+
+line-height:2;
+
+text-align:center;
+
+color:#34281c;
+
+max-width:620px;
+
+}
+/* ==========================================
+   LUXURY CAKE
+========================================== */
+
+.cake-wrapper{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+margin:35px 0;
+
+}
+
+.cake{
+
+position:relative;
+
+width:230px;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+filter:
+
+drop-shadow(0 20px 30px rgba(0,0,0,.25));
+
+}
+
+.cake-top,
+.cake-middle,
+.cake-bottom{
+
+width:230px;
+
+height:48px;
+
+border-radius:14px;
+
+margin-bottom:6px;
+
+}
+
+.cake-top{
+
+background:
+linear-gradient(
+180deg,
+#ffeef5,
+#ffd9e8
+);
+
+}
+
+.cake-middle{
+
+background:
+linear-gradient(
+180deg,
+#ffbfd1,
+#ff9fba
+);
+
+}
+
+.cake-bottom{
+
+background:
+linear-gradient(
+180deg,
+#ff93ad,
+#ff7094
+);
+
+}
+
+/* ==========================================
+CANDLES
+========================================== */
+
+.candles{
+
+display:flex;
+
+gap:38px;
+
+margin-bottom:12px;
+
+}
+
+.candle{
+
+position:relative;
+
+width:10px;
+
+height:46px;
+
+border-radius:10px;
+
+background:#ffffff;
+
+}
+
+.flame{
+
+position:absolute;
+
+left:50%;
+
+top:-18px;
+
+transform:translateX(-50%);
+
+width:15px;
+
+height:20px;
+
+border-radius:50% 50% 45% 45%;
+
+background:#ffd54f;
+
+box-shadow:
+
+0 0 18px #ff9800,
+
+0 0 35px #ffd54f;
+
+animation:flameGlow 1s infinite alternate;
+
+}
+
+@keyframes flameGlow{
+
+from{
+
+transform:
+
+translateX(-50%)
+
+scale(1);
+
+}
+
+to{
+
+transform:
+
+translateX(-50%)
+
+scale(.82);
+
+}
+
+}
+
+/* ==========================================
+MEMORY FRAME
+========================================== */
+
+.memory-frame{
+
+width:100%;
+
+max-width:520px;
+
+height:320px;
+
+border:2px dashed rgba(212,175,55,.45);
+
+border-radius:20px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+
+rgba(255,255,255,.35);
+
+}
+
+.memory-placeholder{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+gap:16px;
+
+font-size:1.25rem;
+
+color:#6c5c42;
+
+text-align:center;
+
+}
+
+.memory-caption{
+
+font-size:1.2rem;
+
+line-height:2;
+
+text-align:center;
+
+color:#3d3024;
+
+}
+
+/* ==========================================
+REASON CARDS
+========================================== */
+
+.reason-card{
+
+width:100%;
+
+padding:28px;
+
+border-radius:18px;
+
+background:
+
+rgba(255,255,255,.55);
+
+border:1px solid rgba(212,175,55,.30);
+
+backdrop-filter:blur(10px);
+
+transition:
+
+transform .45s ease,
+
+box-shadow .45s ease;
+
+}
+
+.reason-card:hover{
+
+transform:
+
+translateY(-6px);
+
+box-shadow:
+
+0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.reason-card h2{
+
+font-size:1.55rem;
+
+margin-bottom:14px;
+
+color:#b18619;
+
+}
+
+.reason-card p{
+
+font-size:1.1rem;
+
+line-height:1.9;
+
+color:#35291d;
+
+}
+
+/* ==========================================
+PROPOSAL
+========================================== */
+
+.proposal-title{
+
+font-size:2.4rem;
+
+line-height:1.4;
+
+color:#b18619;
+
+text-align:center;
+
+}
+
+.proposal-text{
+
+font-size:1.25rem;
+
+line-height:2;
+
+max-width:600px;
+
+text-align:center;
+
+color:#302418;
+
+}
+
+/* ==========================================
+ENDING
+========================================== */
+
+.ending-box{
+
+height:100%;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+gap:24px;
+
+}
+
+.ending-small{
+
+font-size:1rem;
+
+letter-spacing:4px;
+
+text-transform:uppercase;
+
+color:#b18619;
+
+}
+
+.ending-title{
+
+font-size:3.3rem;
+
+line-height:1.3;
+
+color:#1f1a12;
+
+}
+
+.ending-message{
+
+max-width:650px;
+
+font-size:1.3rem;
+
+line-height:2;
+
+color:#3b2f23;
+
+}
+
+.ending-sign h2{
+
+margin-top:12px;
+
+font-size:2rem;
+
+font-style:italic;
+
+color:#b18619;
+
+}
+/* ==========================================
+   PAGE FLIP (RIGHT TO LEFT)
+========================================== */
+
+.page-flip{
+
+animation:rightPageFlip 5.2s ease forwards;
+
+transform-origin:right center;
+
+backface-visibility:hidden;
+
+}
+
+@keyframes rightPageFlip{
+
+0%{
+
+opacity:0;
+
+transform:
+
+perspective(2200px)
+
+rotateY(90deg)
+
+scale(.98);
+
+}
+
+25%{
+
+opacity:.4;
+
+}
+
+60%{
+
+opacity:.9;
+
+}
+
+100%{
+
+opacity:1;
+
+transform:
+
+perspective(2200px)
+
+rotateY(0deg)
+
+scale(1);
+
+}
+
+}
+
+/* ==========================================
+TYPEWRITER CURSOR
+========================================== */
+
+.typewriter::after{
+
+content:"";
+
+display:inline-block;
+
+width:2px;
+
+height:1.2em;
+
+margin-left:5px;
+
+background:#d4af37;
+
+animation:cursorBlink .9s infinite;
+
+vertical-align:middle;
+
+}
+
+@keyframes cursorBlink{
+
+0%,50%{
+
+opacity:1;
+
+}
+
+51%,100%{
+
+opacity:0;
+
+}
+
+}
+
+/* ==========================================
+FLOATING PETALS
+========================================== */
+
+.petal{
+
+position:fixed;
+
+top:-60px;
+
+width:18px;
+
+height:18px;
+
+background:#ff8fb5;
+
+border-radius:65% 35% 60% 40%;
+
+pointer-events:none;
+
+opacity:.65;
+
+animation:petalFall linear forwards;
+
+z-index:2;
+
+}
+
+@keyframes petalFall{
+
+0%{
+
+transform:
+
+translateY(0)
+
+translateX(0)
+
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+
+translateY(110vh)
+
+translateX(120px)
+
+rotate(540deg);
+
+}
+
+}
+
+/* ==========================================
+GOLDEN PARTICLES
+========================================== */
+
+.particle{
+
+position:fixed;
+
+width:5px;
+
+height:5px;
+
+border-radius:50%;
+
+background:#d4af37;
+
+opacity:.55;
+
+pointer-events:none;
+
+animation:particleFloat 7s linear forwards;
+
+z-index:1;
+
+}
+
+@keyframes particleFloat{
+
+0%{
+
+transform:
+
+translateY(0)
+
+scale(.4);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:.8;
+
+}
+
+100%{
+
+transform:
+
+translateY(-140px)
+
+scale(1.4);
+
+opacity:0;
+
+}
+
+}
+
+/* ==========================================
+BLACK SCREEN
+========================================== */
+
+.black-screen{
+
+position:fixed;
+
+inset:0;
+
+background:#000;
+
+opacity:0;
+
+visibility:hidden;
+
+z-index:99999;
+
+transition:
+
+opacity 3s ease,
+
+visibility 3s ease;
+
+}
+
+.black-screen.show{
+
+opacity:1;
+
+visibility:visible;
+
+}
+
+/* ==========================================
+BUTTON GROUP
+========================================== */
+
+.button-group{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+margin-top:30px;
+
+}
+
+/* ==========================================
+RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+.book-cover{
+
+padding:55px 30px;
+
+}
+
+.cover-title{
+
+font-size:2.9rem;
+
+}
+
+.cover-name{
+
+font-size:1.5rem;
+
+}
+
+.book-page{
+
+padding:35px 22px;
+
+min-height:auto;
+
+}
+
+.chapter-title{
+
+font-size:2.2rem;
+
+}
+
+.typewriter,
+
+.chapter-message,
+
+.proposal-text,
+
+.ending-message{
+
+font-size:1rem;
+
+line-height:1.9;
+
+}
+
+.memory-frame{
+
+height:220px;
+
+}
+
+.luxury-btn{
+
+width:100%;
+
+max-width:290px;
+
+}
+
+.button-group{
+
+flex-direction:column;
+
+}
+
+.cake{
+
+transform:scale(.82);
+
+}
+
+}
+
+/* ==========================================
+SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#d4af37;
+
+border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#111;
+
+}
+
+/* ==========================================
+END OF STYLE.CSS
+========================================== */
